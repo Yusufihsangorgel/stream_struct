@@ -1,5 +1,8 @@
 ## 1.4.3
 
+- Fix partial string values losing trailing spaces, so space-only fragments
+  can emit an updated preview frame.
+
 - README: the `null` note now points to `streamPartialJson`, which is exported.
   `parsePartialJsonResult` is internal.
 - README: removed the comparison with another package and the timings for

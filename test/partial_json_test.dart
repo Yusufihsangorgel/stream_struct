@@ -67,6 +67,13 @@ void main() {
           {'title': 'The quick bro'});
     });
 
+    test('keeps trailing spaces in open string values', () {
+      expect(parsePartialJson('{"title":"Hot '), {'title': 'Hot '});
+      expect(parsePartialJson('["  '), ['  ']);
+      expect(parsePartialJson('"Hot '), 'Hot ');
+      expect(parsePartialJson('{"a":1,"unfinished '), {'a': 1});
+    });
+
     test('drops a half-written object key', () {
       expect(parsePartialJson('{"a":1,"titl'), {'a': 1});
       expect(parsePartialJson('{"titl'), <String, Object?>{});

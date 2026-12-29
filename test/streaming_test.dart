@@ -138,6 +138,17 @@ void main() {
       expect(frames.first, {'name': 'Ad'});
     });
 
+    test('emits a frame for a space inside an open string', () async {
+      final deltas =
+          Stream.fromIterable(['{"title":"Hot', ' ', '', 'tea"}', '  ']);
+      final frames = await streamPartialJson(deltas).toList();
+      expect(frames, [
+        {'title': 'Hot'},
+        {'title': 'Hot '},
+        {'title': 'Hot tea'},
+      ]);
+    });
+
     test('skips unchanged frames', () async {
       final deltas = Stream.fromIterable(['{"a":1', '', '   ']);
       final frames = await streamPartialJson(deltas).toList();

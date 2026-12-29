@@ -135,7 +135,8 @@ String? _completeJson(String s) {
     keep = _trimTail(s, frames);
   }
 
-  keep = keep.replaceFirst(RegExp(r'\s+$'), '');
+  // A trailing space in an open string is part of its value.
+  if (tail.isEmpty) keep = keep.replaceFirst(RegExp(r'\s+$'), '');
   if (keep.isEmpty) return null;
 
   final closers = _openClosers(keep + tail);
